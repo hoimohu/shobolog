@@ -97,9 +97,10 @@ export async function generatePages() {
       pageSources[key] = { type: 'md', source: concatVars.content, vars: concatVars };
 
     } else if (key.match(/(\.htm|\.html)$/)) {
+      const concatVars = { requiredTags: '', ...setting.var, ...varsFile };
       pageSources[key] = { type: 'html', source: content, vars: concatVars };
     } else {
-      pageSources[key] = { type: 'unknown', source: content, vars: concatVars };
+      pageSources[key] = { type: 'unknown', source: content, vars: {} };
     }
   }
 
@@ -137,6 +138,8 @@ export async function generatePages() {
       output[outputPath] = await replaceVars(layout[layoutPath], vars);
     } else if (page.type === 'html') {
       output[outputPath] = await replaceVars(page.source, vars);
+    } else if (page.type === 'unknown') {
+      output[outputPath] = page.source;
     }
   }
 

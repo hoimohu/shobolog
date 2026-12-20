@@ -810,7 +810,7 @@ async function treeToHTML(node, referenceMap = {}, footnoteMap = {}, aiscriptHan
     html += `<strong>${(await Promise.all(node.children.map(async (child) => await treeToHTML(child, referenceMap, footnoteMap, aiscriptHandler, counter)))).join("")}</strong>`;
   } else if (node.type === "link") {
     const titleAttr = node.title ? ` title="${node.title.replace(/"/g, "&quot;")}"` : "";
-    html += `<a href="${node.url.replace(/"/g, "%22")}"${titleAttr}${node.url.match(/^http/) ? ' target="_blank"' : ""}>${(await Promise.all(node.children.map(async (child) => await treeToHTML(child, referenceMap, footnoteMap, aiscriptHandler, counter)))).join("")}</a>`;
+    html += `<a href="${node.url.replace(/"/g, "%22")}"${titleAttr}${node.url.match(/^http/) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${(await Promise.all(node.children.map(async (child) => await treeToHTML(child, referenceMap, footnoteMap, aiscriptHandler, counter)))).join("")}</a>`;
   } else if (node.type === "image") {
     const titleAttr = node.title ? ` title="${node.title.replace(/"/g, "&quot;")}"` : "";
     html += `<img src="${node.url.replace(/"/g, "&quot;")}" alt="${node.alt.replace(/"/g, "&quot;")}"${titleAttr}>`;

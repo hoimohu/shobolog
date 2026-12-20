@@ -15,7 +15,11 @@ export async function getAllFiles(base) {
     for (const entry of entries) {
       const fullPath = path.join(dir, entry.name);
       if (entry.isFile()) {
-        res[path.relative(base, fullPath)] =  await unifyLF(await fs.readFile(fullPath, "utf-8"));
+        if (entry.name.match(/\.(html?|md|ais)$/)) {
+          res[path.relative(base, fullPath)] =  await unifyLF(await fs.readFile(fullPath, "utf-8"));
+        } else {
+          res[path.relative(base, fullPath)] =  await fs.readFile(fullPath, "binary");
+        }
       } else if (entry.isDirectory()) {
         await getAllFilesRec(fullPath);
       }
@@ -32,6 +36,10 @@ export async function writeOutput(output) {
   for (const key in output) {
     const dir = path.dirname(key);
     await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(key, output[key], "utf-8");
+    if (key.match(/\.html$/)) {
+      await fs.writeFile(key, output[key], "utf-8");
+    } else {
+      await fs.writeFile(key, output[key], "binary");
+    }
   }
 }
